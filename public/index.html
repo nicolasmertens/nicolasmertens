@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicolas Mertens</title>
+<meta name="description" content="Entrepreneur. NYC + Antwerp. Software + real-estate.">
+<meta property="og:title" content="Nicolas Mertens">
+<meta property="og:description" content="Entrepreneur. NYC + Antwerp. Software + real-estate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nicolasmertens.com">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23142B4B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='ui-serif,Iowan Old Style,Georgia,serif' font-size='18' fill='%23F2EAD6'%3En%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --ink: #1f2933;
+    --ink-soft: #4a5163;
+    --rule: #ece6db;
+
+    --mrtns-bg-1: #1A2D55;
+    --mrtns-bg-2: #0E1A38;
+    --mrtns-text: #F2EAD6;
+    --mrtns-text-soft: #C9C0A8;
+    --mrtns-gold: #D9B872;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+    font-size: 18px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  main {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 88px 28px 120px;
+  }
+  header { margin-bottom: 56px; }
+  h1 {
+    font-weight: 600;
+    font-size: 38px;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+    line-height: 1.15;
+  }
+  .tagline {
+    font-size: 17px;
+    color: var(--ink-soft);
+    margin: 0;
+    font-style: italic;
+  }
+  .geo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  .geo .dot { display: inline-block; width: 6px; height: 6px; background: var(--ink); border-radius: 50%; }
+  .geo .line { display: inline-block; width: 28px; height: 1px; background: var(--ink-soft); opacity: 0.5; }
+
+  .tag {
+    display: inline-block;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+
+  /* ---------- MRTNS ---------- */
+  .mrtns {
+    position: relative;
+    color: var(--mrtns-text);
+    background: linear-gradient(135deg, var(--mrtns-bg-1) 0%, var(--mrtns-bg-2) 100%);
+    padding: 36px 36px 40px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 16px 40px -20px rgba(14, 26, 56, 0.55);
+    text-decoration: none;
+    display: block;
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+  .mrtns:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 22px 50px -22px rgba(14, 26, 56, 0.7); }
+  .mrtns::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(to right, rgba(242, 234, 214, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(242, 234, 214, 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+  .mrtns::after {
+    content: ""; position: absolute; top: 22px; right: 22px;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(217, 184, 114, 0.45);
+    border-bottom: none; border-left: none;
+    pointer-events: none;
+  }
+  .mrtns .head { position: relative; display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .tag.real-estate { background: var(--mrtns-gold); color: var(--mrtns-bg-2); }
+  .mrtns h2 {
+    position: relative;
+    font-size: 30px; font-weight: 600; letter-spacing: -0.005em;
+    margin: 0 0 10px; color: var(--mrtns-text);
+  }
+  .mrtns .lede { position: relative; margin: 0 0 30px; color: var(--mrtns-text-soft); font-size: 16.5px; line-height: 1.55; max-width: 520px; }
+
+  /* boosted stats */
+  .mrtns .stats {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px 16px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(217, 184, 114, 0.25);
+  }
+  .mrtns .stat .n {
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--mrtns-gold);
+    display: block;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .mrtns .stat .l {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mrtns-text-soft);
+    margin-top: 8px;
+    display: block;
+  }
+
+  .divider { margin: 64px auto; border: none; border-top: 1px solid var(--rule); width: 100%; }
+
+  /* ---------- venture cards (shared) ---------- */
+  .ventures { display: flex; flex-direction: column; gap: 14px; }
+  .venture {
+    position: relative;
+    display: block;
+    padding: 22px 24px 56px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    overflow: hidden;
+    min-height: 132px;
+  }
+  .venture:hover { transform: translateY(-2px); }
+  .venture .tag.online { position: relative; z-index: 1; }
+  .venture .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 14px;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .venture h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+  }
+  .venture .logo { width: 38px; height: 38px; flex-shrink: 0; display: block; }
+  .venture .logo svg, .venture .logo img { width: 100%; height: 100%; display: block; border-radius: 8px; }
+  .venture .desc { position: relative; z-index: 1; margin: 0; font-size: 15.5px; line-height: 1.5; }
+  .venture .arrow {
+    position: absolute;
+    bottom: 18px;
+    right: 22px;
+    font-size: 18px;
+    opacity: 0.5;
+    transition: transform 180ms ease, opacity 180ms ease;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    line-height: 1;
+    z-index: 1;
+  }
+  .venture:hover .arrow { transform: translateX(4px); opacity: 1; }
+
+  /* ---------- notesmesh ---------- */
+  .v-notesmesh { background: #FBF6EB; color: #1a1a1a; border: 1px solid rgba(217, 119, 6, 0.18); }
+  .v-notesmesh::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 18% 28%, rgba(217, 119, 6, 0.10) 0, transparent 32%),
+      radial-gradient(circle at 82% 72%, rgba(255, 156, 80, 0.08) 0, transparent 36%);
+    pointer-events: none;
+  }
+  .v-notesmesh:hover { box-shadow: 0 14px 32px -18px rgba(217, 119, 6, 0.4); border-color: rgba(217, 119, 6, 0.4); }
+  .v-notesmesh .tag.online { background: #d97706; color: #FBF6EB; }
+  .v-notesmesh h3 { color: #1a1a1a; font-style: italic; }
+  .v-notesmesh h3 .dot { color: #d97706; font-style: normal; }
+  .v-notesmesh .desc { color: #5a4a32; }
+  .v-notesmesh .arrow { color: #d97706; }
+
+  /* ---------- dossierkit ---------- */
+  .v-dossierkit { background: #fff; color: #0f1c3d; border: 1px solid #0f1c3d1a; }
+  .v-dossierkit:hover { box-shadow: 0 12px 28px -16px rgba(15, 28, 61, 0.35); border-color: #0f1c3d40; }
+  .v-dossierkit .tag.online { background: #0f1c3d; color: #fff6d8; }
+  .v-dossierkit h3 { color: #0f1c3d; }
+  .v-dossierkit .desc { color: #1f3866; }
+  .v-dossierkit .arrow { color: #3b74d8; }
+
+  /* ---------- 1test ---------- */
+  .v-onetest { background: #fdfbf6; color: #1c1106; border: 1px solid #ece1c8; }
+  .v-onetest:hover { box-shadow: 0 12px 28px -16px rgba(217, 119, 6, 0.3); border-color: #d97706; }
+  .v-onetest .tag.online { background: #d97706; color: #fef9f0; }
+  .v-onetest h3 { color: #1c1106; }
+  .v-onetest h3 .num { color: #d97706; font-weight: 700; }
+  .v-onetest .desc { color: #78624a; }
+  .v-onetest .arrow { color: #d97706; }
+
+  /* ---------- trymore ---------- */
+  .v-trymore { background: #FBF8F3; color: #2c1f17; border: 1px solid rgba(196, 99, 58, 0.18); }
+  .v-trymore::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: linear-gradient(180deg, #C4633A 0%, #A8442C 100%);
+  }
+  .v-trymore:hover { box-shadow: 0 12px 28px -16px rgba(196, 99, 58, 0.3); border-color: #C4633A; }
+  .v-trymore .tag.online { background: #C4633A; color: #FBF8F3; margin-left: 10px; }
+  .v-trymore h3 { color: #A8442C; padding-left: 10px; }
+  .v-trymore .desc { padding-left: 10px; color: #5a3a26; }
+  .v-trymore .arrow { color: #C4633A; }
+
+  /* ---------- heypaste ---------- */
+  .v-heypaste {
+    background: linear-gradient(140deg, #0F1530 0%, #1B2147 55%, #22284A 100%);
+    color: #FBF6EB;
+    border: 1px solid rgba(92, 107, 170, 0.35);
+  }
+  .v-heypaste::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 90% 18%, rgba(255, 106, 61, 0.18) 0, transparent 40%);
+    pointer-events: none;
+  }
+  .v-heypaste:hover { box-shadow: 0 14px 32px -16px rgba(15, 21, 48, 0.7); border-color: rgba(255, 106, 61, 0.5); }
+  .v-heypaste .tag.online { background: #FF6A3D; color: #FBF6EB; }
+  .v-heypaste h3 { color: #FBF6EB; }
+  .v-heypaste h3 .dot { color: #FF6A3D; }
+  .v-heypaste .desc { color: #C9C5BA; }
+  .v-heypaste .arrow { color: #FF6A3D; }
+
+  /* ---------- about me ---------- */
+  .about { margin-top: 80px; padding-top: 28px; border-top: 1px solid var(--rule); }
+  .about .label {
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 700;
+    margin: 0 0 18px;
+  }
+  .about p {
+    font-style: italic;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 0 0 12px;
+  }
+  .about p:last-child { margin-bottom: 0; }
+
+  footer { margin-top: 56px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; }
+  footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--mrtns-gold); padding-bottom: 1px; }
+  footer a:hover { color: var(--mrtns-bg-1); }
+
+  @media (max-width: 540px) {
+    main { padding: 56px 22px 88px; }
+    h1 { font-size: 30px; }
+    body { font-size: 17px; }
+    .mrtns { padding: 28px 24px 32px; }
+    .mrtns h2 { font-size: 24px; }
+    .mrtns .stats { grid-template-columns: repeat(4, 1fr); gap: 18px 12px; }
+    .mrtns .stat .n { font-size: 30px; }
+    .mrtns::after { width: 28px; height: 28px; top: 16px; right: 16px; }
+    .venture { padding: 20px 20px 50px; min-height: 124px; }
+  }
+
+  ::selection { background: var(--mrtns-gold); color: var(--mrtns-bg-2); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Nicolas Mertens</h1>
+    <p class="tagline">Entrepreneur. Software + real-estate.</p>
+    <div class="geo">
+      <span class="dot"></span><span>NYC</span><span class="line"></span><span>Antwerp</span><span class="dot"></span>
+    </div>
+  </header>
+
+  <a class="mrtns" href="https://mrtns.io">
+    <div class="head">
+      <span class="tag real-estate">Real estate</span>
+    </div>
+    <h2>MRTNS Equities</h2>
+    <p class="lede">Belgian real-estate developer. Buys distressed properties in Antwerp, renovates, sells. Operations powered by an in-house ERP — auto-reconciled banking across 14 accounts, AI invoice OCR, notarial-deed sync via the reverse-engineered NABAN platform.</p>
+    <div class="stats">
+      <div class="stat"><span class="n">8</span><span class="l">Buildings</span></div>
+      <div class="stat"><span class="n">34</span><span class="l">Units</span></div>
+      <div class="stat"><span class="n">19</span><span class="l">Sales</span></div>
+      <div class="stat"><span class="n">11</span><span class="l">Loans</span></div>
+    </div>
+  </a>
+
+  <hr class="divider">
+
+  <div class="ventures">
+
+    <a class="venture v-notesmesh" href="https://notesmesh.com">
+      <span class="tag online">Online venture</span>
+      <div class="title-row">
+        <h3>notesmesh<span class="dot">.</span>com</h3>
+        <span class="logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="6" fill="#FFF8EC"/>
+            <g fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="square">
+              <path d="M 7 8 L 4 8 L 4 24 L 7 24"/>
+              <path d="M 11 8 L 8 8 L 8 24 L 11 24"/>
+              <path d="M 21 8 L 24 8 L 24 24 L 21 24"/>
+              <path d="M 25 8 L 28 8 L 28 24 L 25 24"/>
+            </g>
+          </svg>
+        </span>
+      </div>
+      <p class="desc">Apple Notes, backlinked planner. Native macOS app, body-preserving protobuf round-trip, calendar bridge, zero-latency back-navigation.</p>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="venture v-dossierkit" href="https://dossierkit.com">
+      <span class="tag online">Online venture</span>
+      <div class="title-row">
+        <h3>dossierkit.com</h3>
+        <span class="logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+            <rect x="4" y="6" width="24" height="22" rx="2" fill="#FAFFFB" stroke="#0F1C3D" stroke-width="1.6"/>
+            <path d="M9 12h14M9 16h14M9 20h10" stroke="#3B74D8" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="19" y="3" width="9" height="9" rx="1.5" fill="#FFCD3B" stroke="#0F1C3D" stroke-width="1.4"/>
+            <path d="M21.5 7.5l1.6 1.6 3-3.2" stroke="#0F1C3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </span>
+      </div>
+      <p class="desc">Chief-of-staff for Claude Code sessions. Cross-session context, daily briefs, agent dossiers.</p>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="venture v-onetest" href="https://1test.me">
+      <span class="tag online">Online venture</span>
+      <div class="title-row">
+        <h3><span class="num">1</span>test.me</h3>
+        <span class="logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+            <circle cx="8" cy="8" r="4" fill="#f59e0b"/>
+            <circle cx="24" cy="8" r="4" fill="#8b5cf6"/>
+            <circle cx="8" cy="24" r="4" fill="#ef4444"/>
+            <circle cx="24" cy="24" r="4" fill="#10b981"/>
+          </svg>
+        </span>
+      </div>
+      <p class="desc">Personality intelligence platform. Free top-5 → $9 full profile → $29/mo team & relationship reports.</p>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="venture v-trymore" href="https://trymore.app">
+      <span class="tag online">Online venture</span>
+      <div class="title-row">
+        <h3>trymore.app</h3>
+        <span class="logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+            <rect x="2" y="18" width="26" height="26" rx="5.5" fill="#C99A3D" transform="rotate(-16 15 31)"/>
+            <rect x="32" y="18" width="26" height="26" rx="5.5" fill="#A8442C" transform="rotate(16 45 31)"/>
+            <rect x="15" y="14" width="30" height="30" rx="6" fill="#C4633A"/>
+          </svg>
+        </span>
+      </div>
+      <p class="desc">Forty curated open-source Mac apps. Three free, the rest $29 once. No subscription, no account, no Terminal.</p>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="venture v-heypaste" href="https://heypaste.com">
+      <span class="tag online">Online venture</span>
+      <div class="title-row">
+        <h3>HeyPaste<span class="dot">.</span></h3>
+        <span class="logo" aria-hidden="true">
+          <img src="heypaste-icon.png" alt="" width="38" height="38">
+        </span>
+      </div>
+      <p class="desc">Mac clipboard manager. Native, instant, offline-first. Currently in private beta.</p>
+      <span class="arrow">→</span>
+    </a>
+
+  </div>
+
+  <section class="about">
+    <p class="label">About me</p>
+    <p>Nicolas Mertens is an entrepreneur splitting time between Manhattan and Antwerp. Over the past 15+ years he has built software products and developed Belgian real estate, and currently runs MRTNS Equities — a portfolio of distressed-into-renovated buildings across Antwerp — while shipping AI-tooling ventures from New York.</p>
+    <p>His current bets include notesmesh, dossierkit, 1test, trymore, and heypaste. He spends 40+ hours a week in Claude Code, runs roughly six production agents to operate his businesses end-to-end, and is convinced single-operator companies will be the next decade's default shape.</p>
+    <p>Lives in Manhattan with his wife Eline and son William.</p>
+  </section>
+
+  <footer>
+    <a href="mailto:mail@nicolasmertens.com">mail@nicolasmertens.com</a>
+  </footer>
+
+</main>
+</body>
+</html>
