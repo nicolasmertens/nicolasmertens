@@ -118,10 +118,11 @@
   .mrtns .stats {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px 16px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 24px;
     padding-top: 26px;
     border-top: 1px solid rgba(217, 184, 114, 0.25);
+    max-width: 380px;
   }
   .mrtns .stat .n {
     font-size: 38px;
@@ -190,15 +191,8 @@
   }
   .venture:hover .arrow { transform: translateX(4px); opacity: 1; }
 
-  /* ---------- notesmesh ---------- */
-  .v-notesmesh { background: #FBF6EB; color: #1a1a1a; border: 1px solid rgba(217, 119, 6, 0.18); }
-  .v-notesmesh::before {
-    content: ""; position: absolute; inset: 0;
-    background-image:
-      radial-gradient(circle at 18% 28%, rgba(217, 119, 6, 0.10) 0, transparent 32%),
-      radial-gradient(circle at 82% 72%, rgba(255, 156, 80, 0.08) 0, transparent 36%);
-    pointer-events: none;
-  }
+  /* ---------- notesmesh — actual --nm-bg ---------- */
+  .v-notesmesh { background: #FFF8EC; color: #1a1a1a; border: 1px solid rgba(217, 119, 6, 0.18); }
   .v-notesmesh:hover { box-shadow: 0 14px 32px -18px rgba(217, 119, 6, 0.4); border-color: rgba(217, 119, 6, 0.4); }
   .v-notesmesh .tag.online { background: #d97706; color: #FBF6EB; }
   .v-notesmesh h3 { color: #1a1a1a; font-style: italic; }
@@ -206,8 +200,14 @@
   .v-notesmesh .desc { color: #5a4a32; }
   .v-notesmesh .arrow { color: #d97706; }
 
-  /* ---------- dossierkit ---------- */
-  .v-dossierkit { background: #fff; color: #0f1c3d; border: 1px solid #0f1c3d1a; }
+  /* ---------- dossierkit — paper + blue radial wash ---------- */
+  .v-dossierkit {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(59, 116, 216, 0.08) 0%, transparent 60%),
+      #fafffb;
+    color: #0f1c3d;
+    border: 1px solid #0f1c3d1a;
+  }
   .v-dossierkit:hover { box-shadow: 0 12px 28px -16px rgba(15, 28, 61, 0.35); border-color: #0f1c3d40; }
   .v-dossierkit .tag.online { background: #0f1c3d; color: #fff6d8; }
   .v-dossierkit h3 { color: #0f1c3d; }
@@ -236,16 +236,14 @@
   .v-trymore .desc { padding-left: 10px; color: #5a3a26; }
   .v-trymore .arrow { color: #C4633A; }
 
-  /* ---------- heypaste ---------- */
+  /* ---------- heypaste — full live multi-gradient ---------- */
   .v-heypaste {
-    background: linear-gradient(140deg, #0F1530 0%, #1B2147 55%, #22284A 100%);
+    background:
+      radial-gradient(ellipse 70% 70% at 22% 12%, rgba(92, 107, 170, 0.32), transparent 70%),
+      radial-gradient(ellipse 80% 80% at 78% 100%, rgba(255, 106, 61, 0.18), transparent 65%),
+      linear-gradient(165deg, #3D4768 0%, #22284A 45%, #0F1530 100%);
     color: #FBF6EB;
     border: 1px solid rgba(92, 107, 170, 0.35);
-  }
-  .v-heypaste::before {
-    content: ""; position: absolute; inset: 0;
-    background-image: radial-gradient(circle at 90% 18%, rgba(255, 106, 61, 0.18) 0, transparent 40%);
-    pointer-events: none;
   }
   .v-heypaste:hover { box-shadow: 0 14px 32px -16px rgba(15, 21, 48, 0.7); border-color: rgba(255, 106, 61, 0.5); }
   .v-heypaste .tag.online { background: #FF6A3D; color: #FBF6EB; }
@@ -284,7 +282,7 @@
     body { font-size: 17px; }
     .mrtns { padding: 28px 24px 32px; }
     .mrtns h2 { font-size: 24px; }
-    .mrtns .stats { grid-template-columns: repeat(4, 1fr); gap: 18px 12px; }
+    .mrtns .stats { grid-template-columns: repeat(2, 1fr); gap: 18px 16px; }
     .mrtns .stat .n { font-size: 30px; }
     .mrtns::after { width: 28px; height: 28px; top: 16px; right: 16px; }
     .venture { padding: 20px 20px 50px; min-height: 124px; }
@@ -312,8 +310,6 @@
     <div class="stats">
       <div class="stat"><span class="n">8</span><span class="l">Buildings</span></div>
       <div class="stat"><span class="n">34</span><span class="l">Units</span></div>
-      <div class="stat"><span class="n">19</span><span class="l">Sales</span></div>
-      <div class="stat"><span class="n">11</span><span class="l">Loans</span></div>
     </div>
   </a>
 
